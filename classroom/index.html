@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suryansh Online Digital Seva Center</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#7180a4,#5b7abcb9, rgb(130, 94, 161), #669dad);
+color:#333;
+}
+
+/* Header */
+
+header{
+background:linear-gradient(135deg,#00091e8c,#174bbb6b);
+backdrop-filter: blur(15px);
+color:white;
+padding:15px 8%;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:24px;
+font-weight:bold;
+}
+
+.logo img{
+width:50px;
+height:50px;
+border-radius:50%;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:500;
+}
+
+nav ul li a:hover{
+color:#facc15;
+}
+
+/* Hero */
+
+.hero{
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url(header-img.jpg);
+background-size:cover;
+background-position:center;
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+padding:20px;
+}
+
+.hero-content h1{
+font-size:55px;
+margin-bottom:15px;
+}
+
+.hero-content p{
+font-size:22px;
+margin-bottom:25px;
+}
+
+.hero-btns a{
+display:inline-block;
+padding:14px 28px;
+margin:8px;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold;
+}
+
+#logo-main{
+    height:150px;
+    border-radius: 50%;
+    box-shadow:0 0 30px #1829ac;
+}
+.marquee{
+    background:#00194f;
+    color:white;
+    padding:10px;
+    overflow:hidden;
+    white-space:nowrap;
+}
+.call-btn{
+background:blue;
+color:white;
+}
+
+.whatsapp-btn{
+background:#25D366;
+color:white;
+}
+
+/* Sections */
+
+section{
+padding:80px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:38px;
+color:#00194f;
+margin-bottom:50px;
+}
+
+/* About */
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:15px;
+max-width: 100%;
+height:auto;
+}
+
+.about-text h3{
+font-size:30px;
+margin-bottom:15px;
+}
+
+.about-text p{
+line-height:1.8;
+font-size:18px;
+}
+
+/* Services */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.service-card{
+background:rgba(255, 255, 255, 0.275);
+padding:25px;
+border:white 2px solid;
+border-radius:15px;
+text-align:center;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+transition:.3s;
+}
+.gallery img:hover,
+.owner:hover,
+.location,
+.certificate-slider:hover,
+.contact-box:hover,
+.service-card:hover{
+transform:translateY(-12px);
+box-shadow:0 20px 20px rgba(0, 255, 255, 0.468);
+}
+
+.service-card i{
+font-size:45px;
+color:#2563eb;
+margin-bottom:15px;
+}
+
+.service-card h4{
+margin-bottom:10px;
+}
+
+/* Gallery */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+    border:blue 5px solid;
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+ transition: .3s;
+}
+
+/* Owner */
+
+.owner{
+background:rgba(255, 255, 255, 0.275);
+border-radius:15px;
+border:white 2px solid;
+padding:40px;
+text-align:center;
+ transition: .3s;
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+
+.owner img{
+width:150px;
+height:150px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:20px;
+border:5px solid #2563eb;
+    box-shadow:0 0 30px #1829ac;
+}
+
+.owner h3{
+font-size:28px;
+margin-bottom:10px;
+}
+/* Certificate Slider */
+
+.certificate-wrapper{
+    position:relative;
+    display:flex;
+    align-items:center;
+}
+
+.certificate-slider{
+    display:flex;
+    gap:20px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    padding:20px 10px;
+    scrollbar-width:none;
+    background:rgba(255, 255, 255, 0.275);
+border:white 2px solid;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+transition:.3s;
+}
+
+.certificate-slider::-webkit-scrollbar{
+    display:none;
+}
+
+.certificate-card{
+    min-width:280px;
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.12);
+    transition:.3s;
+    flex-shrink:0;
+}
+
+.certificate-card:hover{
+    transform:translateY(-8px);
+}
+
+.certificate-card img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+
+.certificate-card h4{
+    text-align:center;
+    padding:15px;
+    color:#2563eb;
+    font-size:17px;
+}
+
+.slider-btn{
+    position:absolute;
+    z-index:10;
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:#2563eb;
+    color:#fff;
+    font-size:24px;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.slider-btn:hover{
+    background:#1d4ed8;
+}
+
+.left{
+    left:-20px;
+}
+
+.right{
+    right:-20px;
+}
+
+/* Contact */
+
+.contact-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.contact-box{
+    word-wrap: break-word;
+background:rgba(255, 255, 255, 0.275);
+padding:25px;
+border:white 2px solid;
+border-radius:15px;
+text-align:center;
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+ transition: .3s;
+}
+
+.contact-box i{
+font-size:40px;
+color:#2563eb;
+margin-bottom:10px;
+}
+.location{
+    border-radius:12px;
+    text-align:center;
+    align-content:center;
+    background:rgba(255, 255, 255, 0.275);
+padding:25px;
+border:white 2px solid;
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+ transition: .3s;
+ height:500px;
+}
+.location iframe{
+    border-radius:12px;
+}
+/* Footer */
+
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+@media(max-width:768px){
+.slider-btn{
+        width:40px;
+        height:40px;
+        font-size:18px;
+    }
+.hero{
+    min-height:100vh;
+    height:auto;
+    padding:80px 20px;
+}
+
+.hero-content h1{
+    font-size:32px;
+}
+
+.hero-content p{
+    font-size:18px;
+}
+
+#logo-main{
+    height:100px;
+}
+.location{
+    height:350px;
+}
+.certificate-card{
+    min-width:220px;
+}
+
+.certificate-card img{
+    height:300px;
+}
+
+.certificate-card{
+        min-width:240px;
+    }
+.hero-content h1{
+font-size:35px;
+}
+
+.about{
+grid-template-columns:1fr;
+}
+nav{
+    flex-direction:column;
+    gap:15px;
+}
+
+nav ul{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+}
+
+}
+#topBtn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:50px;
+height:50px;
+border:none;
+border-radius:50%;
+background:#2563eb;
+color:white;
+font-size:22px;
+cursor:pointer;
+z-index:999;
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">
+<img src="logo.jpg" alt="Logo">
+<span>Suryansh Online</span>
+</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#owner">Owner</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#certificates">Certificates</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="#location">Location</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+<div class="hero-content">
+    <img src="logo.jpg" alt="logo" id="logo-main">
+
+<h1>Suryansh Online Digital Seva Center</h1>
+
+<p>Your Trusted Partner for Online Services, Banking & Daily Needs</p>
+<div class="marquee">
+    AEPS Banking • PAN Card • Income Certificate • Passport Photo • Printout • Photocopy • Scholarship Form • Online Services
+</div>
+<div class="hero-btns">
+<a href="tel:8924804744" class="call-btn">
+<i class="fas fa-phone"></i> Call Now
+</a>
+
+<a href="https://wa.me/918779204744" class="whatsapp-btn">
+<i class="fab fa-whatsapp"></i> WhatsApp
+</a>
+</div>
+
+</div>
+
+</section>
+
+<!-- About -->
+
+<section id="about">
+
+<h2 class="section-title">About Us</h2>
+
+<div class="about">
+
+<img src="img4.png" alt="Digital Services">
+
+<div class="about-text">
+
+<h3>Welcome to Suryansh Online</h3>
+
+<p>
+We provide Digital Seva Center services, AEPS Banking,
+Passport Photos, Online Forms, Government Certificates,
+and Grocery products under one roof.
+</p>
+
+<br>
+
+<p>
+✔ Fast Service <br>
+✔ Trusted Support <br>
+✔ Affordable Prices
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Services -->
+
+<section id="services">
+
+<h2 class="section-title">Our Services</h2>
+
+<div class="services">
+
+<div class="service-card">
+<i class="fas fa-print"></i>
+<h4>Print Out</h4>
+</div>
+
+<div class="service-card">
+<i class="fas fa-copy"></i>
+<h4>Photocopy</h4>
+</div>
+
+<div class="service-card">
+<i class="fas fa-camera"></i>
+<h4>Passport Photos</h4>
+</div>
+
+<div class="service-card">
+<i class="fas fa-id-card"></i>
+<h4>Aadhaar Print</h4>
+</div>
+
+<div class="service-card">
+<i class="fas fa-file-alt"></i>
+<h4>Income Certificate</h4>
+</div>
+
+<div class="service-card">
+<i class="fas fa-home"></i>
+<h4>Residence Certificate</h4>
+</div>
+
+<div class="service-card">
+<i class="fas fa-graduation-cap"></i>
+<h4>Scholarship Forms</h4>
+</div>
+
+<div class="service-card">
+<i class="fas fa-laptop"></i>
+<h4>Online Applications</h4>
+</div>
+
+<div class="service-card">
+<i class="fas fa-money-bill-wave"></i>
+<h4>AEPS Banking</h4>
+</div>
+
+<div class="service-card">
+<i class="fas fa-wallet"></i>
+<h4>Cash Withdrawal</h4>
+</div>
+
+<div class="service-card">
+<i class="fas fa-landmark"></i>
+<h4>Khatauni</h4>
+</div>
+
+<div class="service-card">
+<i class="fas fa-file"></i>
+<h4>Lamination</h4>
+</div>
+
+</div>
+
+</section>
+
+<section id="owner">
+
+<h2 class="section-title">Owner Details</h2>
+
+<div class="owner">
+
+<img src="owner.jpeg">
+
+<h3>Rahul Singh</h3>
+
+<p>Founder & CSC Operator</p>
+
+<br>
+
+<p>
+5+ Years Experience in Digital Services & Customer Support
+</p>
+
+</div>
+
+</section>
+
+<!-- Gallery -->
+
+<section id="gallery">
+
+<h2 class="section-title">Gallery</h2>
+
+<div class="gallery">
+
+<img src="img1.jpeg">
+
+<img src="img3.jpeg">
+
+<img src="img4.png">
+
+</div>
+
+</section>
+
+<section id="certificates">
+
+    <h2 class="section-title">Our Certificates</h2>
+
+    <div class="certificate-wrapper">
+
+        <button class="slider-btn left" onclick="scrollCertificates(-300)">
+            &#10094;
+        </button>
+
+        <div class="certificate-slider" id="certificateSlider">
+
+            <div class="certificate-card">
+                <img src="cert1.jpg" alt="">
+                <h4>Certificate of AePS Academy Training</h4>
+            </div>
+
+            <div class="certificate-card">
+                <img src="cert2.jpg" alt="">
+                <h4>Sahaj Mitra Authorization Certificate</h4>
+            </div>
+
+            <div class="certificate-card">
+                <img src="cert3.jpg" alt="">
+                <h4>Sahaj Mitra ID Card</h4>
+            </div>
+
+            <div class="certificate-card">
+                <img src="cert4.jpg" alt="">
+                <h4>Instant PAN Card Adhikari <br>Academy Training Certificate</h4>
+            </div>
+
+            <div class="certificate-card">
+                <img src="cert5.jpeg" alt="">
+                <h4>Certificate of Airtel Payment Bank</h4>
+            </div>
+
+            <div class="certificate-card">
+                <img src="cert6.jpg" alt="">
+                <h4>Certificate of Merchant <br> (SpiceMoney)</h4>
+            </div>
+
+        </div>
+
+        <button class="slider-btn right" onclick="scrollCertificates(300)">
+            &#10095;
+        </button>
+
+    </div>
+
+</section>
+<!-- Contact -->
+
+<section id="contact">
+
+<h2 class="section-title">Contact Us</h2>
+
+<div class="contact-grid">
+
+<div class="contact-box">
+<i class="fas fa-phone"></i>
+<h3>Phone</h3>
+<p>8924804744</p>
+</div>
+
+<div class="contact-box">
+<i class="fab fa-whatsapp"></i>
+<h3>WhatsApp</h3>
+<p>+91 8779204744</p>
+</div>
+
+<div class="contact-box">
+<i class="fas fa-envelope"></i>
+<h3>Email</h3>
+<p>rahulsingh9702@gmail.com</p>
+</div>
+</div>
+
+</section>
+<section id="location">
+    <h2 class="section-title">Location</h2>
+    <div class="location">
+        <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d898.868998691879!2d83.20859793988112!3d25.688659617107117!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3991dd00318f8fdf%3A0x5e836f3a2570fcdb!2sSuryansh%20general%20store!5e0!3m2!1sen!2sin!4v1780477214934!5m2!1sen!2sin" 
+        width=95%
+        height="95%" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</section>
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+↑
+</button>
+
+<footer>
+
+<p>
+© 2026 Suryansh Online Digital Seva Center |
+Designed for Rahul Singh
+</p>
+
+</footer>
+<script>
+function scrollCertificates(amount){
+    document.getElementById('certificateSlider')
+            .scrollBy({
+                left: amount,
+                behavior: 'smooth'
+            });
+}
+</script>
+</body>
+</html>
